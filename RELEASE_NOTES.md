@@ -1,27 +1,25 @@
-# 阅读 4.0.5.1（Android 4.0 版）
+# 阅读 4.0.5.2（Android 4.0 版）
 
-跟进 FnReader `v4.0.3` → `v4.0.4` → `v4.0.5`（main `b584ce3`，2026-11-29T21:45:30Z）。
+本版不跟进新上游版本（FnReader 仍为 `v4.0.5`，main `b584ce3`），修传书格式白名单写死的问题，与阅读Pro 逐条对齐。
 
 ## 本版内容
 
-- 与 Pro 逐条对齐：协议新增 §18「鉴权与访问模式（4.0.3+）」——服务端默认广域网模式必须登录，除 `/api/health`、`/api/login`、`/api/connect/pair` 外所有 `/api/*` 都要令牌或登录 cookie；`lan` 模式仅私网免登录
-- 鉴权链路核对：App 按 `X-Api-Token` 头鉴权，传书令牌每次 `GET /api/ebook/upload` 现取并按 `X-Upload-Token` 发送、401 `upload-token` 自动重取，不读 `/api/config` 的 `uploadToken`——接口与字段未变
-- 401 登录门禁专门提示：wan 门禁开着而 App 没令牌时提示去网页登录取令牌或用「扫码接入」，不再笼统报「令牌不对」
-- 传书 `.nb`：服务端 4.0.5 内置 `.nb → Markdown` 转换，上传完成后状态里回显转换出来的 `.md` 文件名
-- 服务端同期（客户端契约不变）：4.0.4 `/api/m/ebook/part` 接受 TRE 令牌、TRE 配置归入「引擎与解析」并支持令牌有效期；4.0.3 安全加固（API 门禁、配置白名单、目录根校验、SSRF/CORS 收紧）
-- A4 自有差异保持不变：`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
+- 修 `FnReaderRemote.uploadEbook()` 扩展名校验：写死的 `UPLOAD_EXTS` 换成 `allowedUploadExts(info)`，优先读服务端 `GET /api/ebook/upload` 返回的 `formats`（`4.0.3` 起含 `md`、`4.0.5` 起含 `nb`），为空回落本地清单 `LOCAL_UPLOAD_EXTS`
+- 拒绝提示改动态拼接，不再硬写固定格式清单
+- 4.0.5.1 的 `.nb→md` 回显分支由此可达：上传 `.nb` 后服务端转 Markdown，状态里显示 `.md` 文件名
+- A4 自有差异（`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案）未动
 
 ## 下载
 
-- `yuedu_app_4.0.5.1.apk`（armeabi-v7a，v1 + v2 双签）
-
-适用 Android 4.4–5.1（API 19–22），minSdk 19 / targetSdk 30。
+- `yuedu_app_4.0.5.2.apk`（armeabi-v7a，v1 + v2 双签）
 
 ## 校验
 
-包名 `io.legado.api19`，版号 `4.0.5.1` / versionCode `4000501`，无 debuggable。
+包名 `io.legado.api19`，版号 `4.0.5.2` / versionCode `4000502`，minSdk 19 / targetSdk 30，无 debuggable。
 
 ## 说明
 
-- 4.0.3+ 的登录门禁需要服务端 `4.0.3` 及以上；老服务端行为不变
-- 传书支持格式由服务端 `GET /api/ebook/upload` 返回的 `formats` 决定，`4.0.5` 起包含 `nb`
+- `.nb` 要服务端 `4.0.5` 及以上才会转 Markdown；更老的服务端返回 400 `code:"nb-convert"` 或直接拒收
+- API 19 设备传大文件仍受内存限制，单文件上限由服务端 `maxMB` 下发
+- 本版无接口、字段、鉴权变化，已配对设备升级后配置不变
+

@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.5.2（versionCode 4000502）：传书格式改跟服务端 formats
+
+- 上游未变（FnReader `v4.0.5` / main `b584ce3`，2026-11-29T21:45:30Z），与 Pro 逐条对齐
+- 客户端：`FnReaderRemote` 改用 `allowedUploadExts(info)` 读服务端 `formats`，`LOCAL_UPLOAD_EXTS` 作回落；4.0.5.1 的 `.nb→md` 回显分支由此可达；A4 自有差异（`/app/legado-web`、`serverBase` path 分支、`negativeButton` 文案）未动
+- 版本：服务端 `4.0.5`（未变）→ 客户端 `4.0.5.2` / `4000502`
+- 产物：`dist/yuedu_app_4.0.5.2.apk`（armeabi-v7a，v1+v2 双签）
+
 ## 4.0.5.1（versionCode 4000501）：跟进 §18 鉴权与访问模式
 
 - 上游 `v4.0.3` → `v4.0.4` → `v4.0.5`（main `b584ce3`，2026-11-29T21:45:30Z）；`docs/APP同步接口.md` 49,875 → 50,870 B，新增 §18「鉴权与访问模式（4.0.3+）」；`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 未变
