@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.8.1（versionCode 4000801）：跟进 4.0.8 传书改传整本 md
+
+- 上游 `v4.0.8`（main `92ef5898`）与 Pro 逐条对齐；`docs/APP同步接口.md` 未变 50,870 B，`docs/电子书解析引擎接入.md` 新增「客户端直接上传 Markdown（替代 .nb，4.0.8+）」
+- 客户端：`FnReaderRemote.postEbookFile` 按扩展名给 `Content-Type`（`.md/.markdown` → `text/markdown`）；`UPLOAD_MIMES` 补 `text/markdown`、`text/x-markdown`；入口文案改为「md 最稳，nb 由服务端转换」
+- 客户端：完成提示按真实状态分支（`duplicate` → 未重复上传；`sha1` 空 → 未入库、建议改传 `.md`）
+- 版本：服务端 `4.0.8` → 客户端 `4.0.8.1` / `4000801`
+- 产物：`dist/yuedu_app_4.0.8.1.apk`（armeabi-v7a，v1+v2 双签）
 ## 4.0.7.1（versionCode 4000701）：仅同步服务端 4.0.7
 
 - 上游 `v4.0.7`（main `c2daa33`）合并 4.0.6；`/api/m/search` 仅调整返回顺序、字段不变；服务端改动全在 Web UI
