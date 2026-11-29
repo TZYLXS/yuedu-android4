@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.7.1（versionCode 4000701）：仅同步服务端 4.0.7
+
+- 上游 `v4.0.7`（main `c2daa33`）合并 4.0.6；`/api/m/search` 仅调整返回顺序、字段不变；服务端改动全在 Web UI
+- 客户端无代码改动，与 Pro 同步版号；A4 自有差异未动
+- 版本：服务端 `4.0.7` → 客户端 `4.0.7.1` / `4000701`
+- 产物：`dist/yuedu_app_4.0.7.1.apk`（armeabi-v7a，v1+v2 双签）
+
 ## 4.0.5.2（versionCode 4000502）：传书格式改跟服务端 formats
 
 - 上游未变（FnReader `v4.0.5` / main `b584ce3`，2026-11-29T21:45:30Z），与 Pro 逐条对齐
