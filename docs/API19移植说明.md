@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.2.1（versionCode 4000201）：跟进 §17.9 扫码接入
+
+- 上游 `v4.0.0` → `v4.0.2`（main `05ea98587`）：二维码 payload 改为一次性 `pairToken`（10 分钟、单次、按 IP 限流），换令牌走 `POST /api/connect/pair`；`/api/bus` 增加服务端 `score`
+- 客户端与 Pro 逐条对齐：设置 → 手机解析 新增「扫码接入」（复用 `ui/qrcode/QrCodeActivity`），`FnReaderRemote.pair()` 换令牌并区分 403 / 429 / 404；保留本端自有差异（`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案）
+- 版本：服务端 `4.0.2` → 客户端 `4.0.2.1` / `4000201`
+- 产物：`dist/yuedu_app_4.0.2.1.apk`（armeabi-v7a，v1+v2 双签）
+
 ## 3.4.8.1（versionCode 3400801）：同步服务端 3.4.8，仅升版无客户端改动
 
 - 上游 `v3.4.8`（`0f5869b`）：软总线设备 TTL 清理（24 小时无心跳剔除）+ `POST /api/bus/device` 手动移除；TRE 自动发现纳入软总线设备候选（`windows/tre@ip:port`）
