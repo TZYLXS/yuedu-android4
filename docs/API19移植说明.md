@@ -76,6 +76,15 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 3.4.8.1（versionCode 3400801）：同步服务端 3.4.8，仅升版无客户端改动
+
+- 上游 `v3.4.8`（`0f5869b`）：软总线设备 TTL 清理（24 小时无心跳剔除）+ `POST /api/bus/device` 手动移除；TRE 自动发现纳入软总线设备候选（`windows/tre@ip:port`）
+- 并入 `v3.4.7`（`478bd10`）：修电子书扫描误清理（扫描根目录位于 `downloads/ebook` 时不再误删重登记）
+- 并入 `v3.4.6`（`f691550`）：设置页 Chrome 风格布局；TRE 自动发现（扫 8790 + 历史 + 手动优先），新增 `/api/tre/discover`
+- 契约核查：`docs/APP同步接口.md` 逐字节未变，本版无客户端代码改动
+- 版本：服务端 `3.4.8` → 客户端 `3.4.8.1` / `3400801`
+- 产物：`dist/yuedu_app_3.4.8.1.apk`（armeabi-v7a，v1+v2 双签）
+
 ## 3.4.5.1（versionCode 3400501）：同步服务端 3.4.5，仅升版无客户端改动
 
 - 上游 FnReader `v3.4.5`（main `405a553`，published 2026-11-29T18:49:13Z）：TRE 远端解析接入（服务端侧）；同期并入 `v3.4.4`（`257928d`）Markdown 阅读完善
