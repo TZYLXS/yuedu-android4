@@ -76,6 +76,14 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.5.1（versionCode 4000501）：跟进 §18 鉴权与访问模式
+
+- 上游 `v4.0.3` → `v4.0.4` → `v4.0.5`（main `b584ce3`，2026-11-29T21:45:30Z）；`docs/APP同步接口.md` 49,875 → 50,870 B，新增 §18「鉴权与访问模式（4.0.3+）」；`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 未变
+- §18 要点：默认 `accessMode=wan` 必须登录、`lan` 仅私网免登录；`GET /api/config` 不再返回 `uploadToken`；上传令牌与读写令牌分离（`X-Upload-Token`）
+- 客户端：与 Pro 逐条对齐——`FnReaderRemote.explain()` 401 登录门禁分支、传书 `.nb` 转 md 回显；A4 自有差异（`/app/legado-web`、`serverBase` path 分支、`negativeButton` 文案）保持不变
+- 版本：服务端 `4.0.5` → 客户端 `4.0.5.1` / `4000501`
+- 产物：`dist/yuedu_app_4.0.5.1.apk`（armeabi-v7a，v1+v2 双签）
+
 ## 4.0.2.1（versionCode 4000201）：跟进 §17.9 扫码接入
 
 - 上游 `v4.0.0` → `v4.0.2`（main `05ea98587`）：二维码 payload 改为一次性 `pairToken`（10 分钟、单次、按 IP 限流），换令牌走 `POST /api/connect/pair`；`/api/bus` 增加服务端 `score`

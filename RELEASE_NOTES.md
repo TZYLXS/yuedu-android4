@@ -1,27 +1,27 @@
-# 阅读 4.0.2.1（Android 4.0 版）
+# 阅读 4.0.5.1（Android 4.0 版）
 
-跟进 FnReader `4.0.2`（含 `4.0.0` / `4.0.1`）。**本版新增「扫码接入」，协议按 §17.9 改为一次性配对码换令牌。**
+跟进 FnReader `v4.0.3` → `v4.0.4` → `v4.0.5`（main `b584ce3`，2026-11-29T21:45:30Z）。
 
-## 上游变化
+## 本版内容
 
-- FnReader `v4.0.2`（main `05ea98587`，2026-11-29T20:34:25Z）：TRE 派发白名单移除 md（本地 `mdToChapters` 秒级解析），md/TXT 分章跳过书首书名与元信息
-- `v4.0.1`：扫码安全加固——二维码不含 apiToken，改一次性配对码（10 分钟、单次、按 IP 限流），新增 `POST /api/connect/pair`
-- `v4.0.0`：设置页 Chrome 风格卡片布局；TRE 并入手机接入；设备列表显示服务端评分；扫码接入二维码（`/api/connect/qr`，`fnreader-connect` 协议）
+- 与 Pro 逐条对齐：协议新增 §18「鉴权与访问模式（4.0.3+）」——服务端默认广域网模式必须登录，除 `/api/health`、`/api/login`、`/api/connect/pair` 外所有 `/api/*` 都要令牌或登录 cookie；`lan` 模式仅私网免登录
+- 鉴权链路核对：App 按 `X-Api-Token` 头鉴权，传书令牌每次 `GET /api/ebook/upload` 现取并按 `X-Upload-Token` 发送、401 `upload-token` 自动重取，不读 `/api/config` 的 `uploadToken`——接口与字段未变
+- 401 登录门禁专门提示：wan 门禁开着而 App 没令牌时提示去网页登录取令牌或用「扫码接入」，不再笼统报「令牌不对」
+- 传书 `.nb`：服务端 4.0.5 内置 `.nb → Markdown` 转换，上传完成后状态里回显转换出来的 `.md` 文件名
+- 服务端同期（客户端契约不变）：4.0.4 `/api/m/ebook/part` 接受 TRE 令牌、TRE 配置归入「引擎与解析」并支持令牌有效期；4.0.3 安全加固（API 门禁、配置白名单、目录根校验、SSRF/CORS 收紧）
+- A4 自有差异保持不变：`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
 
-## 协议与文档
+## 下载
 
-- `docs/APP同步接口.md` 48,212 → 49,875 B，新增 §17.9：payload 带 `pairToken`，扫码后 `POST {base}/api/connect/pair` 换 apiToken
-- `docs/软总线路由与权重.md` 6,886 → 7,111 B：`/api/bus` 返回设备 `score`
-- `/api/m/*` 契约未变，§17.8 `markdown` 回传照旧
+- `yuedu_app_4.0.5.1.apk`（armeabi-v7a，v1 + v2 双签）
 
-## 客户端改动
+适用 Android 4.4–5.1（API 19–22），minSdk 19 / targetSdk 30。
 
-- 与 Pro 逐条对齐：设置 → 手机解析 新增「扫码接入」（内置 `ui/qrcode/QrCodeActivity`），`FnReaderRemote.pair()` 换令牌，`403` / `429` / `404` 分别提示过期复用、限流、服务端版本过低
-- 老二维码（带 `token`）直接写入，纯地址二维码只填地址；令牌为空时不发 `X-Api-Token`
-- 本端自有差异原样保留：`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
+## 校验
 
-## 产物
+包名 `io.legado.api19`，版号 `4.0.5.1` / versionCode `4000501`，无 debuggable。
 
-- `yuedu_app_4.0.2.1.apk`（armeabi-v7a，v1 + v2 双签）
+## 说明
 
-包名 `io.legado.api19`，版号 `4.0.2.1` / versionCode `4000201`，minSdk 19 / targetSdk 30，无 debuggable。
+- 4.0.3+ 的登录门禁需要服务端 `4.0.3` 及以上；老服务端行为不变
+- 传书支持格式由服务端 `GET /api/ebook/upload` 返回的 `formats` 决定，`4.0.5` 起包含 `nb`
