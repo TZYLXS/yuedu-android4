@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 3.4.3.1（versionCode 3400301）：同步服务端 3.4.3，正文回传增补 markdown
+
+- 上游 FnReader `v3.4.3`（main `2c033cc`，published 2026-11-29T17:43:45Z）：阅读界面改 Markdown 排版，`/api/content` 在 `paragraphs` 之外新增 `markdown`
+- 协议新增 §17.8：`paragraphs` 保持 `{k:'p',t}` / `{k:'img',t}` 不变；`markdown` 为同一章 Markdown 拼接（段落空行，图片 `![原页](/api/…)`）；旧客户端忽略该字段不受影响
+- 客户端改动：`FnReaderRemote.content` 回传新增 `markdown`（非空行按空行拼接），与 Pro 同口径；A4 自有差异（`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案）未动
+- 版本：服务端 `3.4.3` → 客户端 `3.4.3.1` / `3400301`
+- 范围说明：Markdown 渲染在服务端阅读页，客户端只补字段；API 19 设备排版不受影响
 ## 3.4.2.2（versionCode 3400202）：修「检查更新」永远提示已是最新
 
 - 现象：旧版（3.2.0.1 / 3.3.5.1）点「检查更新」恒提示「已是最新版本」，而远端最新已是 `v3.4.2.1`
