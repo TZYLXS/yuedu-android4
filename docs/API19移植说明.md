@@ -76,6 +76,12 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 3.4.5.1（versionCode 3400501）：同步服务端 3.4.5，仅升版无客户端改动
+
+- 上游 FnReader `v3.4.5`（main `405a553`，published 2026-11-29T18:49:13Z）：TRE 远端解析接入（服务端侧）；同期并入 `v3.4.4`（`257928d`）Markdown 阅读完善
+- 契约核查：`docs/APP同步接口.md` 48,212 B 与 3.4.3 版逐字节一致，`/api/m/*` 未变，本版无代码改动，A4 自有差异（openWebShelf、rawServer、serverBase path 分支、negativeButton 文案）原样保留
+- 版本：服务端 `3.4.5` → 客户端 `3.4.5.1` / `3400501`
+- 产物：`dist/yuedu_app_3.4.5.1.apk`（armeabi-v7a，v1+v2 双签）
 ## 3.4.3.1（versionCode 3400301）：同步服务端 3.4.3，正文回传增补 markdown
 
 - 上游 FnReader `v3.4.3`（main `2c033cc`，published 2026-11-29T17:43:45Z）：阅读界面改 Markdown 排版，`/api/content` 在 `paragraphs` 之外新增 `markdown`
