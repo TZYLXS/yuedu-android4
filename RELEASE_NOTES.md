@@ -1,26 +1,16 @@
-# 阅读 4.0.8.1（Android 4.0 版）
+# 阅读（API19）4.0.10.1
 
-同步 FnReader `v4.0.8`（main `92ef5898`，2026-11-29T22:24:04Z），与阅读Pro 逐条对齐。本版跟进「传书改传整本 Markdown」的规范变化，并修正传书完成提示的误报。
+同步 FnReader `v4.0.10`（main `2a38f00`，2026-11-29T23:13:20Z），与「阅读Pro」同版号。本版唯一实质改动：**把 `.nb` 转 Markdown 挪到客户端本地做**，服务端只收成品 `.md`。
 
 ## 本版内容
 
-- 服务端把 `.md` 升为一等传书格式：裸 body 上传后扫描、按 `#/##` 分章入库
-- 同名重传：同 size 返回 `duplicate:true`；不同 size 覆盖旧条目，不再产生「书名 (2).md」
-- `.nb` 仍兼容（服务端转 md），4.0.8 官方推荐直接传整本 `.md`
-- 客户端：传书 `Content-Type` 按扩展名给（`.md/.markdown` → `text/markdown`，其余 `application/octet-stream`）
-- 客户端：`UPLOAD_MIMES` 补 `text/markdown` / `text/x-markdown`；入口文案改为「md 最稳，nb 由服务端转换」
-- 客户端：完成提示按真实状态分支 —— `duplicate` 显示「未重复上传」；`sha1` 为空时提示「已接收但未入库，改传 .md 更稳」，不再谎报可直接阅读
-- A4 自有差异（`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案）未动
+- 传书面板选中 `.nb` 时，由本机 `FnReaderNb` 按上游 `nb.js` 同构规则解析：`FNBK1\0\0\0` 8 字节 magic + int32LE version + int32LE gzip 标志 + 40 字节 bookId + payload，gzip 与未压缩 payload 都支持，段落兼容 `paras` / `paragraphs` / `text` 三种写法。
+- 拼装规则与服务端一致：`# 书名` / `> 来源：…` / `> 地址：…`，每章 `## 标题` + 段落；输出以 `<书名>.md` 上传，服务端不再走 nb 分支。
+- 完成提示区分路径：`.nb` 显示「已转 Markdown 上传」并附「N 章 / M 字」，其余格式仍「已传」；上传大小取转换后的 md 字节数，规避媒体库元数据长度不符的老问题。
+- 实测：同一份 nb 样本（gzip 392 B 与未压缩 552 B）上传后，客户端转出的 md 与服务端 `nb.js` 基准**逐字节一致**（357 B / 4 章 / 47 字），服务端入库 `chapters=4`、`status=complete`。
+- 上游 4.0.9 的「代理 md 按 TOC 绑定」与 4.0.10 的「`complete=0` 不覆盖完整版本」只作用于带 `complete` 参数的代理上传，本端不传该参数，行为不变。
 
-## 下载
+## 版本
 
-- `yuedu_app_4.0.8.1.apk`（armeabi-v7a，Android 4.4–5.1）
-
-## 校验
-
-包名 `io.legado.api19`，版号 `4.0.8.1` / versionCode `4000801`，minSdk 19 / targetSdk 30，v1+v2 双签，无 debuggable。
-
-## 说明
-
-- 传 `.md` 需服务端 ≥4.0.8 才有去重/覆盖
-- `APP同步接口.md` 未变，其余契约不受影响
+- versionCode `4001001` / versionName `4.0.10.1`（与阅读Pro 共用版号）
+- 产物：`yuedu_app_4.0.10.1.apk`（armeabi-v7a，v1 + v2 双签，minSdk 19 / targetSdk 30）

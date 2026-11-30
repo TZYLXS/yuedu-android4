@@ -76,6 +76,15 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.10.1（versionCode 4001001）：`.nb` 改由客户端本地转 Markdown
+
+- 上游 `v4.0.10`（main `2a38f00`）与 Pro 逐条对齐；`v4.0.9`（`a513420e`）的代理 md 按 TOC 绑定、`v4.0.10` 的 `complete=0` 保护都只作用于带 `complete` 参数的代理上传，本端 `POST /api/m/ebook/upload` 不传该参数，契约零变化
+- 客户端：新增 `app/src/main/java/io/legado/app/model/FnReaderNb.kt`（与 Pro 逐字节一致，4934 B），按上游 `nb.js` 同构解析 `FNBK1\0\0\0` magic + int32LE version + int32LE gzip 标志 + 40 字节 bookId + payload（gzip / 未压缩双支持），拼 `# 书名` / `> 来源` / `> 地址` / 逐章 `## 标题`
+- 客户端：`FnReaderConfigDialog.startUploadEbook` 判定 `.nb` 后先本机转 md，再以 `<书名>.md` 走原上传；上传长度取 md 字节数；完成提示分流「已转 Markdown 上传」+「N 章 / M 字」
+- 验证：与 Pro 共用同一份 gzip / 未压缩样本，输出与服务端 `nb.js` 基准逐字节一致（357 B / 4 章 / 47 字）
+- 版本：服务端 `4.0.10` → 客户端 `4.0.10.1` / `4001001`
+- 产物：`dist/yuedu_app_4.0.10.1.apk`（armeabi-v7a，v1+v2 双签）
+
 ## 4.0.8.1（versionCode 4000801）：跟进 4.0.8 传书改传整本 md
 
 - 上游 `v4.0.8`（main `92ef5898`）与 Pro 逐条对齐；`docs/APP同步接口.md` 未变 50,870 B，`docs/电子书解析引擎接入.md` 新增「客户端直接上传 Markdown（替代 .nb，4.0.8+）」
