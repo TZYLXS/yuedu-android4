@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.13.1（versionCode 4001301）：仅同步服务端 4.0.11–4.0.13，无客户端代码改动
+
+- 上游 `v4.0.13`（`bb317e0d`，2026-11-30T01:07:58Z），以及其前的 `v4.0.12`（`6acfbf05`）与 `v4.0.11`（绑定收紧，未单独打 tag），与 Pro 逐条对齐
+- `docs/APP同步接口.md` 未变 50,153 B，`/api/m/*` 契约零变化；本端不传 `bookUrl/tocHash/complete`，不受代理 md 绑定收紧影响
+- 服务端修复集中在 `server.js`（墓碑、`localMd` 回退、`complete=0` 判定前移），`web/index.html` 与 `manifest` 仅 Web UI
+- 版本：服务端 `4.0.13` → 客户端 `4.0.13.1` / `4001301`
+- 产物：`dist/yuedu_app_4.0.13.1.apk`（armeabi-v7a，v1+v2 双签）
 ## 4.0.10.1（versionCode 4001001）：`.nb` 改由客户端本地转 Markdown
 
 - 上游 `v4.0.10`（main `2a38f00`）与 Pro 逐条对齐；`v4.0.9`（`a513420e`）的代理 md 按 TOC 绑定、`v4.0.10` 的 `complete=0` 保护都只作用于带 `complete` 参数的代理上传，本端 `POST /api/m/ebook/upload` 不传该参数，契约零变化
