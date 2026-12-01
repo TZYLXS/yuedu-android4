@@ -76,6 +76,14 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.19.1（versionCode 4001901）：仅同步服务端版本（4.0.19 单章分段 p0/pn）
+
+- 版本：服务端 `4.0.19` → 客户端 `4.0.19.1` / `4001901`（与 Pro 共用，`D:\iot\VERSION` 同值）
+- 上游：`v4.0.19`（`80072ea`，2026-12-01T10:59:07Z），改动集中在 `legado-web`：`server.js`（`/api/content` 分段）、`web/app.js`、`web/index.html`、`manifest`、三份更新日志
+- 客户端改动：**无**。`FnReaderRemote.kt`、`FnReaderAutoSync.kt`、`ReadBookViewModel.kt` 与 4.0.18.1 一致
+- A4 差异保留：`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
+- 契约核对：`/api/content` 的 `p0`/`pn` 可选，不传即老行为；`/api/m/*` 全部未变，`409 needToc` 语义不变
+- 自检：单包 badging / 签名（v1+v2）/ 无 debuggable / 包内日志首条均通过
 ## 4.0.18.1（versionCode 4001801）：目录 needToc 自动重试
 
 - 上游：服务端 `v4.0.18`（tag `93272eb`，2026-12-01T10:36:59Z）——超长单章线性拼接、书源解析全下放 worker + 30 秒单任务超时、失败书 10 分钟冷却
