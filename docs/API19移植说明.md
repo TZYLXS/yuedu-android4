@@ -76,6 +76,15 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.24.1（versionCode 4002401）：仅同步服务端版本（4.0.21–4.0.24，客户端无改动）
+
+- 版本：服务端 `4.0.24` → 客户端 `4.0.24.1` / `4002401`（与 Pro 共用，`D:\iot\VERSION` 同值）
+- 上游：`v4.0.24`（Latest，`d9fbf12`，2026-12-01T19:44:55Z）`release(v4.0.24): 4.0.24 加书即预热目录`，文档提交 `b40b793`；中间连发 `v4.0.21`（`ff01181`）、`v4.0.22`（`bcf7c84`）、`v4.0.23`（`b3fe322`）
+- 服务端变化：4.0.21 的 P0/P1/P2（更新包白名单与自动安装默认关闭、SSRF、请求池与预取限流、目录 SWR、段落级进度、失败重试、目录分页、键盘翻页、`POST /api/cache/book`、`/api/image` 代理、登录令牌 timing-safe + IP 限流、进度改存 `progress.json`）；4.0.22 修 `/api/health` 崩溃；4.0.23 书架发起 TOC（下发 `toc` 任务）；4.0.24 加书即预热目录
+- 客户端改动：**无**。`FnReaderRemote.kt`、`FnReaderAutoSync.kt`、`FnReaderBridgeService.kt` 与 4.0.20.1 一致；`toc` 任务已支持（18s 超时、独立双线程队列）
+- A4 差异保留：`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案；minSdk 19 / target 30 与 MultiDex 不变
+- 契约核对：`/api/m/toc`、`/api/m/content`、`/api/m/sync`、`/api/m/cover`、`/api/m/bus` 与 4.0.20 一致；`/api/m/books`、`/api/m/progress/batch` 响应字段未变；`409 needToc` 语义不变
+- 自检：badging（`io.legado.api19`、4002401、4.0.24.1、armeabi-v7a、sdk 19/30）、签名、无 debuggable、包内日志首条均通过
 ## 4.0.20.1（versionCode 4002001）：跟进 4.0.20 封面契约（绝对 coverUrl + 封面接口加固）
 
 - 版本：服务端 `4.0.20` → 客户端 `4.0.20.1` / `4002001`（与 Pro 共用，`D:\iot\VERSION` 同值）
