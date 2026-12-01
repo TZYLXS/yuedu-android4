@@ -76,6 +76,14 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.20.1（versionCode 4002001）：跟进 4.0.20 封面契约（绝对 coverUrl + 封面接口加固）
+
+- 版本：服务端 `4.0.20` → 客户端 `4.0.20.1` / `4002001`（与 Pro 共用，`D:\iot\VERSION` 同值）
+- 上游：`v4.0.20`（`0552310`，2026-12-01T14:29:04Z），`release(v4.0.20): cover hardening + sync absolute cover`
+- 契约变化：`/api/m/sync?full=1` 的 `shelf[].coverUrl` 改绝对地址（响应另带 `base`）；封面接口 `coverVer` 只收安全整数、JSON 与二进制两条路径统一 8 MB（`413 too-large`）、按魔数只收 png/jpeg/webp/gif（`400 cover-mime`）、书不在书架 `400 book-not-found` 不落盘、只删本书旧封面、`/api/covers` 加 `nosniff`
+- 代码（与 Pro 同构）：`FnReaderAutoSync.absCover()` 归一封面地址（绝对透传、相对补 `serverBase`）+ 纠正本地历史相对地址；`FnReaderRemote.explain()` 补 413/400 三条封面错误码提示
+- A4 自有差异保留：`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案；minSdk 19 / target 30 与 MultiDex 不变
+- 自检：badging（`io.legado.api19`、4002001、4.0.20.1、armeabi-v7a、sdk 19/30）、签名、无 debuggable、包内日志首条均通过
 ## 4.0.19.1（versionCode 4001901）：仅同步服务端版本（4.0.19 单章分段 p0/pn）
 
 - 版本：服务端 `4.0.19` → 客户端 `4.0.19.1` / `4001901`（与 Pro 共用，`D:\iot\VERSION` 同值）
