@@ -76,6 +76,12 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.17.1（versionCode 4001701）：手动换封面同步到服务端与 Web
+
+- 上游：服务端 `v4.0.17`（tag `62fc680`，1122 已升级），按本端需求单实现封面版本化
+- 契约：`POST /api/m/cover` 与 `/api/m/books` 内嵌 `coverData` 接受可选 `coverVer`；文件名 `sha1(bookUrl+"|"+coverVer)`；响应回 `coverVer`；`GET /api/books` 新增 `coverAt` / `coverSource`
+- 代码（与阅读Pro 同构）：`FnReaderAutoSync.coverSourceOf`（`customCoverUrl` 优先）、`coverSig` 指纹与 `scheduleCoverPush`；`pushCovers` 与内嵌封面带 `coverVer`；补封面条件放宽为「服务端缺 或 本机换过」
+- 版本：服务端 `4.0.17` → 客户端 `4.0.17.1` / `4001701`
 ## 4.0.16.1（versionCode 4001601）：本地书墓碑双向同步与设备归属
 
 - 上游 `v4.0.16`（`4e37042e`，2026-12-01T00:29:37Z）与 main `fee48296`
