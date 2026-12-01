@@ -76,6 +76,13 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.18.1（versionCode 4001801）：目录 needToc 自动重试
+
+- 上游：服务端 `v4.0.18`（tag `93272eb`，2026-12-01T10:36:59Z）——超长单章线性拼接、书源解析全下放 worker + 30 秒单任务超时、失败书 10 分钟冷却
+- 契约：目录没解析好时 `/api/m/toc`、`/api/m/content`（含 `/api/m/legado/*`）由 `502` 改为 `409` + `{error,needToc:true,retryAfter}`
+- 代码（与阅读Pro 同构）：`FnReaderRemote.probeToc` / `needTocText`（409 needToc 说人话）；`FnReaderAutoSync.handleLoadTocError` 在加载目录失败时探测服务端，按 `retryAfter`（3–600 秒）自动重试，目录已就绪则立刻重新加载；`ReadBookViewModel.loadChapterList` 接入该分支
+- A4 差异保留：`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案未动
+- 版本：服务端 `4.0.18` → 客户端 `4.0.18.1` / `4001801`
 ## 4.0.17.1（versionCode 4001701）：手动换封面同步到服务端与 Web
 
 - 上游：服务端 `v4.0.17`（tag `62fc680`，1122 已升级），按本端需求单实现封面版本化
