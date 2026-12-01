@@ -76,6 +76,12 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.16.1（versionCode 4001601）：本地书墓碑双向同步与设备归属
+
+- 上游 `v4.0.16`（`4e37042e`，2026-12-01T00:29:37Z）与 main `fee48296`
+- 契约：`docs/APP同步接口.md` §20 —— 本地书墓碑（`skippedDeleted` / `force:true`）与 `x-device-id` → `addedBy`
+- 代码：与 Pro 逐条对齐（`FnReaderAutoSync` 墓碑方法、`pushBooks` / `pushProgress` 的 `force` 与 `skippedDeleted`、`FnReaderRemote.deviceHeaders`、配置页「恢复已删的书」），A4 自有差异（`/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` path 分支、negativeButton 文案）保持不动
+- 版本：服务端 `4.0.16` → 客户端 `4.0.16.1` / `4001601`
 ## 4.0.15.1（versionCode 4001501）：仅同步服务端 4.0.14–4.0.15，无客户端代码改动
 
 - 上游 `v4.0.14`（`79fb9f31`）、`v4.0.15`（`4d79f8fe`，main，2026-11-30T01:33:34Z），与 Pro 逐条对齐
