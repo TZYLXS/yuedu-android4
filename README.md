@@ -9,7 +9,7 @@
 
 - 底座：`LegadoTeam/legado` tag `3.23.110211`（commit `56c3301dc441c23aaa75bac973943f7469c202be`）
 - 应用名：**阅读**（包名仍为 `io.legado.app`，会和官方版冲突，安装前先卸载官方版）
-- 产物：`dist/yuedu_app_<version>.apk`（当前 `yuedu_app_4.0.24.1.apk`），v1 + v2 双签，armeabi-v7a，MultiDex
+- 产物：`dist/yuedu_app_<version>.apk`（当前 `yuedu_app_4.0.24.2.apk`），v1 + v2 双签，armeabi-v7a，MultiDex
 - 用途：老平板 / 老手机当纯阅读器
 
 ## 兼容性
@@ -19,8 +19,8 @@
 | minSdkVersion | 19（Android 4.4） |
 | targetSdkVersion | 30 |
 | compileSdkVersion | 34 |
-| versionCode | 4002401（4.0.24.1） |
-| versionName | `4.0.24.1` |
+| versionCode | 4002402（4.0.24.2） |
+| versionName | `4.0.24.2` |
 | 签名 | v1 (JAR) + v2，`apksigner verify` 通过 |
 | ABI | armeabi-v7a |
 | DEX | 5 个（`multiDexEnabled true` + `MultiDexApplication`） |
@@ -28,7 +28,7 @@
 已构建产物的校验结果：
 
 ```
-package: name='io.legado.api19' versionCode='4002401' versionName='4.0.24.1'   # 见下文本版体积
+package: name='io.legado.api19' versionCode='4002402' versionName='4.0.24.2'   # 见下文本版体积
 sdkVersion:'19'
 targetSdkVersion:'30'
 application-label:'阅读'
@@ -59,7 +59,7 @@ Verifies / v1: true / v2: true
   关闭 Activity/对话框转场、列表项动画、水波纹、滚动条淡变与边缘回弹，白底黑字，减少残影与全屏刷新；新增 `utils/EInkUtils.kt` 与 `AppTheme.EInk` 主题
 - **软总线设备字段说明**（2.6.18.2，仅跟进文档）：上游补充 `/api/bus` 设备字段与调试快照，客户端契约零变化、代码未改
 - **软总线按类额度 / 超时建模**（2.6.19 / 上游 3.0.0）：`pending` 下发 `timeoutMs`/`serverTime`，客户端上报 `cores`/`mem`/`inflight`/`supports`；本端按预算收手，封面/简介 7s、bookinfo 9s、默认 20s，老服务端自动回落
-- 启动页换成「飞牛阅读」竖版毛笔字；版本号与阅读Pro 同步（4.0.24.1 / 4002401，按服务端 4.0.24 对齐）。本版仅同步服务端版本，无客户端代码改动：4.0.21 的 P0/P1/P2（更新包白名单、SSRF 与请求池限流、目录 SWR、进度改存 `progress.json`、失败重试、目录分页、键盘翻页、按书清缓存、`/api/image` 代理、登录令牌 timing-safe + 限流）、4.0.22 的 `/api/health` 崩溃修复、4.0.23 的书架发起 TOC（下发 `toc` 任务）、4.0.24 的加书即预热目录，全部在服务端与网页端；`/api/m/toc`、`/api/m/content`、`/api/m/sync`、`/api/m/cover`、`/api/m/bus` 两版一致，`/api/m/books` 与 `/api/m/progress/batch` 响应字段未变，客户端 `toc` 任务已支持，无需改动。封面契约沿用 4.0.20.1，`409 needToc` 沿用 4.0.18.1。
+- 启动页换成「飞牛阅读」竖版毛笔字；版本号与阅读Pro 同步（4.0.24.2 / 4002402，按服务端 4.0.24 对齐）。本版仅同步服务端发布签名工具链，无客户端代码改动：FnReader 4.0.24 之后新增两个提交（签名与发布检查清单、fnpack 1.3.4 签名脚本），FPK 打包改为强制开发者证书签名，`tools/build-fpk.sh`、`tools/build-debug.sh` 无证书默认拒绝打包，新增 `tools/setup-signing.sh` 与 `docs/签名与发布.md`，同一天 `v4.0.24` Release 资产按新流程重发；服务端版本号仍是 `4.0.24`，`server.js` 与 `docs/APP同步接口.md`、`docs/软总线路由与权重.md` 均未改，客户端零改动，仅版号第四位 +1。封面契约沿用 4.0.20.1，`409 needToc` 沿用 4.0.18.1。
 
 ## lean LEDE 更新日志与许愿（1.11 引入，仍在）
 

@@ -76,6 +76,15 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.24.2（versionCode 4002402）：仅同步服务端发布签名工具链（客户端无改动）
+
+- 版本：服务端仍 `4.0.24`，客户端 `4.0.24.1 → 4.0.24.2` / `4002402`（与 Pro 共用，`D:\iot\VERSION` 同值）；同一服务端版本不重复使用 4.0.24.1，按构建位递增
+- 上游：main `b40b793 → 218bdcd`，新增 `ab2b0eb docs: signing and release checklist`、`218bdcd build: fnpack 1.3.4 signing, setup script, ignore dev key`；无新 tag，`v4.0.24` Release 于 2026-12-05T04:27:30Z 按新签名流程重发
+- 服务端变化：`tools/build-fpk.sh` / `tools/build-debug.sh` 强制开发者证书签名（无证书默认拒绝打包，`FNREADER_ALLOW_UNSIGNED=1` 仅本地调试）；新增 `tools/setup-signing.sh` 与 `docs/签名与发布.md`；`.gitignore` 忽略开发私钥
+- 客户端改动：**无**。`FnReaderConfigDialog.kt`、`FnReaderRemote.kt`、`FnReaderBridgeService.kt` 与 4.0.24.1 逐字节相同
+- A4 差异保留：`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案；minSdk 19 / target 30 与 MultiDex 不变
+- 契约核对：`server.js` 未改；`/api/m/*` 路径与参数、回传字段、鉴权、超时、错误码均未变；`docs/APP同步接口.md`、`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 无变化；`409 needToc` 语义不变
+- 自检：badging（`io.legado.api19`、4002402、4.0.24.2、armeabi-v7a、sdk 19/30）、签名、无 debuggable、包内日志首条均通过
 ## 4.0.24.1（versionCode 4002401）：仅同步服务端版本（4.0.21–4.0.24，客户端无改动）
 
 - 版本：服务端 `4.0.24` → 客户端 `4.0.24.1` / `4002401`（与 Pro 共用，`D:\iot\VERSION` 同值）
