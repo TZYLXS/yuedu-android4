@@ -76,6 +76,16 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.0.25.1（versionCode 4002501）：跟随 FnReader 4.0.25 鉴权收紧，并收口封面源迁到豆瓣
+
+- 版本：服务端 `4.0.25` → 客户端 `4.0.25.1` / `4002501`（与 Pro 共用，`D:\iot\VERSION` 同值）
+- 上游：main `218bdcd → 3a5c126`，`5509d82`（空提交，tag `v4.0.25`）与 `3a5c126 docs: 4.0.25 title/security/libatomic`；代码树仅 `docs/API接口清单.md` +7/−1
+- 服务端变化：`?token=` 查询串令牌只对 `/api/m/*` 旧客户端保留；静态页面加 `Content-Security-Policy: frame-ancestors 'self'`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: same-origin`；令牌不再出现在网页与配置接口查询串
+- 契约核对：`docs/APP同步接口.md`、`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 未变；`/api/m/*` 路径参数、回传字段、超时、错误码未变
+- 联网层：未改。`FnReaderRemote` 全走 `X-Api-Token`；仅 `/api/m/sources.json`、`/api/m/booksource` 用 `?token=`，属保留的过渡通道
+- 封面源迁移：优书网 `api.yousuu.com` 停用 → 豆瓣 `book.douban.com/j/subject_suggest`（作者名模糊匹配、无命中取首条、`/s/public/`→`/l/public/`，带 `Referer`）；`BookCover` 旧 yousuu 缓存自动迁移、空串视为无封面；`AnalyzeUrl` 对 `doubanio.com` 补 Referer 规避 418
+- A4 差异保留：`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案；minSdk 19 / target 30 与 MultiDex 不变
+- 自检：badging（`io.legado.api19`、4002501、4.0.25.1、armeabi-v7a、sdk 19/30）、签名、无 debuggable、包内日志首条均通过
 ## 4.0.24.2（versionCode 4002402）：仅同步服务端发布签名工具链（客户端无改动）
 
 - 版本：服务端仍 `4.0.24`，客户端 `4.0.24.1 → 4.0.24.2` / `4002402`（与 Pro 共用，`D:\iot\VERSION` 同值）；同一服务端版本不重复使用 4.0.24.1，按构建位递增
