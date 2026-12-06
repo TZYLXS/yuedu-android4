@@ -9,7 +9,7 @@
 
 - 底座：`LegadoTeam/legado` tag `3.23.110211`（commit `56c3301dc441c23aaa75bac973943f7469c202be`）
 - 应用名：**阅读**（包名仍为 `io.legado.app`，会和官方版冲突，安装前先卸载官方版）
-- 产物：`dist/yuedu_app_<version>.apk`（当前 `yuedu_app_4.0.25.1.apk`），v1 + v2 双签，armeabi-v7a，MultiDex
+- 产物：`dist/yuedu_app_<version>.apk`（当前 `yuedu_app_4.1.0.1.apk`），v1 + v2 双签，armeabi-v7a，MultiDex
 - 用途：老平板 / 老手机当纯阅读器
 
 ## 兼容性
@@ -19,8 +19,8 @@
 | minSdkVersion | 19（Android 4.4） |
 | targetSdkVersion | 30 |
 | compileSdkVersion | 34 |
-| versionCode | 4002501（4.0.25.1） |
-| versionName | `4.0.25.1` |
+| versionCode | 4010001（4.1.0.1） |
+| versionName | `4.1.0.1` |
 | 签名 | v1 (JAR) + v2，`apksigner verify` 通过 |
 | ABI | armeabi-v7a |
 | DEX | 5 个（`multiDexEnabled true` + `MultiDexApplication`） |
@@ -28,7 +28,7 @@
 已构建产物的校验结果：
 
 ```
-package: name='io.legado.api19' versionCode='4002501' versionName='4.0.25.1'   # 见下文本版体积
+package: name='io.legado.api19' versionCode='4010001' versionName='4.1.0.1'   # 见下文本版体积
 sdkVersion:'19'
 targetSdkVersion:'30'
 application-label:'阅读'
@@ -59,7 +59,7 @@ Verifies / v1: true / v2: true
   关闭 Activity/对话框转场、列表项动画、水波纹、滚动条淡变与边缘回弹，白底黑字，减少残影与全屏刷新；新增 `utils/EInkUtils.kt` 与 `AppTheme.EInk` 主题
 - **软总线设备字段说明**（2.6.18.2，仅跟进文档）：上游补充 `/api/bus` 设备字段与调试快照，客户端契约零变化、代码未改
 - **软总线按类额度 / 超时建模**（2.6.19 / 上游 3.0.0）：`pending` 下发 `timeoutMs`/`serverTime`，客户端上报 `cores`/`mem`/`inflight`/`supports`；本端按预算收手，封面/简介 7s、bookinfo 9s、默认 20s，老服务端自动回落
-- 启动页换成「飞牛阅读」竖版毛笔字；版本号与阅读Pro 同步（4.0.25.1 / 4002501，按服务端 4.0.25 对齐）。本版跟随 FnReader 4.0.25（tag `5509d82`，main `3a5c126`，仅 `docs/API接口清单.md` +7/−1）：`?token=` 查询串令牌收紧到只对 `/api/m/*` 旧客户端保留，静态页面加 CSP `frame-ancestors 'self'` 与 `nosniff`、`Referrer-Policy`，令牌不入查询串；本端联网层走 `X-Api-Token`，仅 `sources.json`、`booksource` 两个 `/api/m/*` 接口用 `?token=`，兼容收紧，未改联网代码。同时收口封面源迁移：优书网封面停用 → 豆瓣 `subject_suggest`（作者名模糊匹配、无命中取首条、`/s/public/` 换 `/l/public/`、带 `Referer`），旧 yousuu 缓存自动迁移，`doubanio.com` 图床补 Referer 规避 418。封面契约沿用 4.0.20.1，`409 needToc` 沿用 4.0.18.1。
+- 启动页换成「飞牛阅读」竖版毛笔字；版本号与阅读Pro 同步（4.1.0.1 / 4010001，按服务端 4.0.27 对齐）。本版跟随 FnReader 4.1.0（tag `cf1b90b`，main `0817347`）：`/api/m/sync` 新增 `disabledSources`，软总线派发前跳过停用书源；`toc` 任务改为目录缓存合并回传（payload 带 `chapters` 与 `mode=cache-merge`，客户端回传并集 `merged:true`）；本地 PDF 不再跨端同步（`skippedPdf`）；服务端新增 `/api/client/apk`、`/api/client/apk/info` 缓存客户端 APK（本版未接 UI，仍从 GitHub Releases 安装）。4.0.27 的设备密钥认证软总线新增设备密钥认证——首次领任务时服务端签发 `deviceSecret` 且只回一次，客户端落盘后领任务与回传结果都带 `X-Device-Secret`，7 天宽限期过后缺失或密钥不符返回 401 `device-secret-required`，届时本端提示到网页端「设置 → 软总线」删设备重连；状态持久化、事件驱动长轮询、`bus-http.js` 解绑与 4.0.26 的目录分段/书架搜索范围均在服务端与网页端，`/api/m/*` 其余契约未变。上一版 4.0.25.1 跟随 FnReader 4.0.25（tag `5509d82`，main `3a5c126`，仅 `docs/API接口清单.md` +7/−1）：`?token=` 查询串令牌收紧到只对 `/api/m/*` 旧客户端保留，静态页面加 CSP `frame-ancestors 'self'` 与 `nosniff`、`Referrer-Policy`，令牌不入查询串；本端联网层走 `X-Api-Token`，仅 `sources.json`、`booksource` 两个 `/api/m/*` 接口用 `?token=`，兼容收紧，未改联网代码。同时收口封面源迁移：优书网封面停用 → 豆瓣 `subject_suggest`（作者名模糊匹配、无命中取首条、`/s/public/` 换 `/l/public/`、带 `Referer`），旧 yousuu 缓存自动迁移，`doubanio.com` 图床补 Referer 规避 418。封面契约沿用 4.0.20.1，`409 needToc` 沿用 4.0.18.1。
 
 ## lean LEDE 更新日志与许愿（1.11 引入，仍在）
 
