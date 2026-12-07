@@ -76,6 +76,15 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.1.3.1（versionCode 4010301）：仅同步服务端 4.1.1–4.1.3，客户端零改动
+
+- 版本：服务端 `4.1.3` → 客户端 `4.1.3.1` / `4010301`（与 Pro 共用，`D:\iot\VERSION` 同值）
+- 上游：main `0817347 → 211d494`，新增 tag `v4.1.1`（`020ce1c`）、`v4.1.2`（`bfae22c`）、`v4.1.3`（`211d494`，与 main 同提交）
+- 服务端变化：`/api/m/content` 对本地 md/电子书直返正文（`via`、`markdown`）；toc 合并按客户端回传顺序、URL 主键去重（忽略 `http(s)`、尾斜杠），本地独有章按相邻位置插入；重启后 toc 任务重挂；同书 toc 任务复用 `reused:true`；`deviceSecret` 宽限仅对未携带生效
+- 契约核对：`/api/m/*` 路径与参数、回传字段、任务类型与超时、错误码均未变
+- 客户端：零改动；A4 差异（`openWebShelf` 的 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案）全部保留
+- 自检：badging 4.1.3.1（4010301）、apksigner 通过、无 debuggable、包内日志首条为本版；三包体积与 SHA256 见 dist 与基线 §0.3.13
+
 ## 4.1.0.1（versionCode 4010001）：跟随 FnReader 4.0.27 软总线设备密钥
 
 - 版本：服务端 `4.0.27` → 客户端 `4.1.0.1` / `4010001`（与 Pro 共用，`D:\iot\VERSION` 同值）
