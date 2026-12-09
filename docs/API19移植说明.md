@@ -76,6 +76,15 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 4.5.0.1（versionCode 4000501，中继版本）：接入 /api/m/client/update，客户端更新改走服务端
+
+- 版本：服务端 `5.0.0` → 客户端 `4.5.0.1` / `4000501`（两仓共用，`D:\iot\VERSION` 同值），并补上未单独发版的 4.1.4
+- 上游：FnReader tag `v4.1.4`（`546d3b4`）与 `v5.0.0`（`d51494b`，main 同提交）
+- 契约新增：`GET /api/m/client/update`，只读免令牌；`?arch=a4` 取单项，不带 `arch` 返回 `{variants:[...]}`；单项字段 `arch/name/version/file/size/sha256/url/fallback/checkedAt`；下载走 `GET /api/m/client/apk/<arch>`（二进制，404 时 `code=arch|apk-unavailable`）
+- 代码改动：`FnReaderRemote.clientUpdate()` 兼容单项与 variants 两种形态，404 视为「旧服务端」返回 null；设置页工具区新增「检查客户端更新」，显示服务端版本 / 本机版本 / 包名 / 体积 / SHA256 / 下载地址，「下载安装包」交给系统浏览器（不自建 FileProvider，不申请安装权限）
+- 4.1.4 服务端修复：`safeUserDir()` 先放行显式允许根（自身数据目录、`dataDir/downloads`、`downloadDir`），再判 `/@app` 黑名单；fnOS `/volN/@appdata` 首次确认缓存位置不再被误拒，客户端无改动
+- 自检：badging 4.5.0.1（4000501）、apksigner 通过、无 debuggable、包内日志首条为本版；三包体积与 SHA256 见 dist 与基线 §0.3.14
+
 ## 4.1.3.1（versionCode 4010301）：仅同步服务端 4.1.1–4.1.3，客户端零改动
 
 - 版本：服务端 `4.1.3` → 客户端 `4.1.3.1` / `4010301`（与 Pro 共用，`D:\iot\VERSION` 同值）
