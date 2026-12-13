@@ -76,6 +76,14 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 5.1.1.1（versionCode 5010101）：跟进服务端 5.1.1 客户端包异步下发（A4）
+
+- 版本：服务端 `5.1.1` → 客户端 `5.1.1.1` / `5010101`（两仓共用）
+- 服务端变更：5.1.0 出 x86 与 ARM64/x86 共存包、内置 Node22/26 双运行时（送审版同签名）；5.1.1 修 Node22 兜底启动，自动加 `--experimental-sqlite`
+- 契约变更：`GET /api/m/client/update` 改为单飞下载 + 流式落盘 + 200MB 上限 + 30 分钟负缓存，首个响应带 `downloading=true` 无 `version`，需轮询；`GET /api/m/client/apk/a4` 未就绪由 404 `apk-unavailable` 改为 503 `apk-downloading`（带 `status`）
+- 客户端改动：`ClientUpdate` 增 `fallback / cached / downloading / retryAfter`；`clientUpdate()` 短轮询（8 次 × 2.5s）；设置页 ok / pending / error 三态，未缓存时走 GitHub 直链；A4 保持 `clientArch()="a4"` 等自有差异
+- 自检：badging 5.1.1.1（5010101）、apksigner 通过、无 debuggable、包内日志首条为本版
+
 ## 5.0.0.1（versionCode 5000001，叠版号）：接入 /api/m/client/update，客户端更新改走服务端
 
 - 版本：服务端 `5.0.0` → 客户端 `5.0.0.1` / `5000001`（两仓共用，`D:\iot\VERSION` 同值），并补上未单独发版的 4.1.4；本版由 4.5.0.1 叠版号而来，代码与之相同
