@@ -76,6 +76,17 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 5.2.0.1（versionCode 5020001）：跟进服务端 5.2.0 软总线优先 X86 与缓存任务页（A4）
+
+- 版本：服务端 `5.2.0` → 客户端 `5.2.0.1` / `5020001`（两仓共用）
+- 上游：FnReader `v5.2.0`（`c99c685`，main 同提交），服务端 `5.1.3` → `5.2.0`；本版是 5.1.4～5.2.0 的累计提交
+- 服务端 5.1.4：`remote.js` 的 `pending()` 对 Android 设备判断在线 X86，命中直接返回空队列，X86 全部离线才兜底；`busweights.js` 新增 `deviceKind` / `isAndroidDevice` / `hasX86Online`
+- 服务端 5.1.5～5.1.10：Web UI 缓存任务页与 `GET /api/toc/tasks`（不属于 `/api/m/*`）、Kindle 主题入口、底部导航修复
+- 客户端改动：`FnReaderConfigDialog.showBus()` 识别在线 X86 桌面设备后在面板加一行调度说明，避免把「没任务」当成连接故障
+- A4 差异保留：`clientArch()=a4`、`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
+- 契约：`GET /api/m/remote/pending` 响应字段与其余 `/api/m/*` 契约未变，`bus-http.js` 未改
+- 自检：badging 5.2.0.1（5020001）、apksigner 通过、无 debuggable、包内日志首条为本版
+
 ## 5.1.3.1（versionCode 5010301）：跟进服务端 5.1.2 安全加固与 5.1.3 客户端包定时刷新（A4）
 
 - 版本：服务端 `5.1.3` → 客户端 `5.1.3.1` / `5010301`（两仓共用）
