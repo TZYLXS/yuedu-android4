@@ -76,6 +76,16 @@ lint -appRelease:
 - API 21 主题属性（`?attr/colorSurface` 之类）没有单独挪 `values-v21`：本 tag 的资源里不存在这类属性，无需处理。
 - 4.4 上 `ExoPlayer` 音频、扫码、libarchive 三类功能不可用（见 README「已知限制」）。
 
+## 5.1.3.1（versionCode 5010301）：跟进服务端 5.1.2 安全加固与 5.1.3 客户端包定时刷新（A4）
+
+- 版本：服务端 `5.1.3` → 客户端 `5.1.3.1` / `5010301`（两仓共用）
+- 上游：FnReader `v5.1.2`（`8dac00b`）、`v5.1.3`（`acba6c8`，main 同提交），服务端 `5.1.1` → `5.1.3`
+- 服务端 5.1.2：`realOrResolve` 叶子回溯 realpath、`dav.safeJoin` 改 `path.relative`、更新包安装前复制隔离、下载前 `R_OK`、局域网免登录收窄为 `!mutating`（写请求必须带令牌）
+- 服务端 5.1.3：`client-apk.js` 增加 `startScheduler`（默认每 6 小时、`CLIENT_APK_REFRESH_HOURS` 可调），接口字段未变
+- 客户端改动：`FnReaderRemote.explain()` 增加 401「仅允许局域网访问」分支，提示补令牌；A4 其余逻辑沿用 5.1.1.1
+- A4 差异保留：`clientArch()=a4`、`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
+- 自检：badging 5.1.3.1（5010301）、apksigner 通过、无 debuggable、包内日志首条为本版
+
 ## 5.1.1.1（versionCode 5010101）：跟进服务端 5.1.1 客户端包异步下发（A4）
 
 - 版本：服务端 `5.1.1` → 客户端 `5.1.1.1` / `5010101`（两仓共用）
