@@ -1,19 +1,17 @@
-# 阅读（API19 版）5.3.0.1
+# 阅读（API19 版）5.3.0.2
 
-> 对齐 FnReader `v5.3.0`（`3819930`，服务端 `legado-web/manifest` = `5.3.0`）。上一版 5.2.0.1 对齐 `v5.2.0`（`c99c685`）。
+> 纯客户端缺陷修复版：修复「检查客户端更新」下载被服务端鉴权拦成 `needLogin` 的问题。服务端契约未变，上游仍为 FnReader `v5.3.0`（`3819930`）。
 
 ## 本版说明
 
-- **本版仅同步服务端版本，无客户端代码改动**。5.3.0 的所有变化都在服务端 Web 侧与安装流程，`/api/m/*` 契约未变
-- 服务端新增 `preferRemote` 开关（默认 `false`）：开启后搜索/目录/正文优先派发给软总线上的独立解析引擎，失败再回退本机；`remote.js` 零改动
-- 服务端新增 `isChallengeResponse`：书源返回 Cloudflare/风控/人机验证页时抛内部错误码 `SOURCE_CHALLENGE`，并按该源冷却 30 分钟
-- 服务端新增安装向导（`install-wizard.cjs`、`wizard/install`、`cmd/install_callback` 非阻塞回调）与 `libatomic` 探测
-- 契约：`GET /api/m/remote/pending` 响应字段与其余 `/api/m/*` 路径、参数、回传字段、鉴权、超时、错误码、软总线任务类型全部未变，`bus-http.js` / `busweights.js` / `remote.js` 零改动
-- `GET /api/m/client/update?arch=a4` 与 `GET /api/m/client/apk/a4` 字段与状态码未变
+- **修复「检查客户端更新」下载鉴权**：旧实现把 `/api/m/client/apk/a4` 直接丢给系统浏览器；浏览器不带 `X-Api-Token`，服务端默认 `accessMode=wan` 时 `accessGate` 返回 401 `{"error":"需要登录或令牌","needLogin":true}`，表现就是「跳到网站要求登录或令牌」
+- **改走 App 内置下载器**：新增 `FnReaderConfigDialog.downloadClientApk()`，用 `DownloadManager` 带 `X-Api-Token` 与 `X-Device-Id` 请求头下载，令牌只走请求头不进 URL，落 App 外部文件目录的 `Download/`，通知栏点一下即可安装
+- **兜底**：`DownloadManager` 被系统禁用或未填令牌时回退浏览器，并给 `/api/m/*` 地址补 `?token=`（服务端仍保留查询参数令牌兼容）；GitHub `fallback` 直链不变
+- **服务端零变化**：`GET /api/m/client/update?arch=a4`、`GET /api/m/client/apk/a4` 字段与鉴权规则未改，其余 `/api/m/*` 通道与软总线任务类型、超时不变
 - A4 保持自有差异：`clientArch()` 固定 `a4`、`openWebShelf` 走 `/app/legado-web`、`rawServer` 判 `/app/`、`serverBase` 的 path 分支、`negativeButton` 文案
 
 ## 版本与产物
 
-- versionName `5.3.0.1` / versionCode `5030001`（两仓共用，对齐服务端 `5.3.0`）
-- `yuedu_app_5.3.0.1.apk`（armeabi-v7a 单包）
+- versionName `5.3.0.2` / versionCode `5030002`（两仓共用，仍对齐服务端 `5.3.0`）
+- `yuedu_app_5.3.0.2.apk`（armeabi-v7a 单包）
 - 包名 `io.legado.api19`，minSdk 19 / targetSdk 30，v1 + v2 双签，MultiDex，无 debuggable
