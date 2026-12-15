@@ -581,3 +581,11 @@ A4 端与 Pro 同构落地，A4 自有差异（`openWebShelf` 拼 `/app/legado-w
 - `request()` 加可选读超时（缓存 60s / 书源合并 180s / 增量 120s）
 - 4.0 版自有差异保持不动：`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、
   `negativeButton` 用 `requireContext().getString(R.string.cancel)`、`serverBase` 的 path 分支
+
+## 5.3.0.1（versionCode 5030001）：仅同步服务端 5.3.0，无客户端代码改动
+
+- 版本：服务端 `5.3.0` → 客户端 `5.3.0.1` / `5030001`（与阅读Pro 共用），上游 tag `v5.3.0`（`3819930`，main 同提交，上版 `v5.2.0` `c99c685`）
+- 服务端改动（与客户端无关）：`store.js` 新增 `preferRemote`（默认 `false`）；`server.js` 搜索/目录/正文按该开关决定是否优先走软总线独立解析引擎，并对 `SOURCE_CHALLENGE` 按源冷却 30 分钟；`util.js` 新增 `isChallengeResponse`；新增安装向导与 `libatomic` 探测
+- 契约：`/api/m/*` 未变，`bus-http.js` / `busweights.js` / `remote.js` 零改动，软总线任务类型与超时不变；`docs/APP同步接口.md`、`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 上游未改
+- A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
+- 自检（构建后核对）：badging `5.3.0.1`（`5030001`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条为本版
