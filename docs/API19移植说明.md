@@ -598,3 +598,12 @@ A4 端与 Pro 同构落地，A4 自有差异（`openWebShelf` 拼 `/app/legado-w
 - A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
 - 服务端契约：未变（上游 main 仍为 `3819930` / `v5.3.0`），本版为纯客户端缺陷修复
 - 自检（构建后核对）：badging `5.3.0.2`（`5030002`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/16（5.3.0.2）**`
+
+## 5.3.2.1（versionCode 5032001）：仅同步服务端 5.3.2，无客户端代码改动
+
+- 版本：服务端 `5.3.2` → 客户端 `5.3.2.1` / `5032001`（与阅读Pro 共用），上游 tag `v5.3.2`（`c7322c9`，main 同提交）；上游同时把 `v5.3.0` / `v5.3.1` 重指到修复提交 `504cf23`
+- 服务端改动（与客户端无关）：5.3.1 放宽 `/api/config` 的 `downloadDir` / `ebookDir` 到 `/vol1`–`/vol4` 下 `1000`、`/vol1/@appshare`、`/home`；5.3.2 送审包源码级剥离 `SPECIAL` 块并做语法校验、`cmd/install_callback` 追加 `runtime/node/lib`、`web/index.html` 版本戳 `5.3.2`
+- 契约：`/api/m/*` 未变，`sync.js` 仅新增剥离标记与换行整理；`docs/APP同步接口.md`、`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 上游未改
+- A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
+- 客户端：无代码改动（沿用 5.3.0.2 的 `downloadClientApk()` 内置下载器与 `?token=` 兜底）
+- 自检（构建后核对）：badging `5.3.2.1`（`5032001`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/16（5.3.2.1）**`
