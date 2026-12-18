@@ -616,3 +616,12 @@ A4 端与 Pro 同构落地，A4 自有差异（`openWebShelf` 拼 `/app/legado-w
 - A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
 - 客户端：无代码改动（沿用 5.3.0.2 的 `downloadClientApk()` 内置下载器与 `?token=` 兜底）
 - 自检（构建后核对）：badging `5.3.3.1`（`5033001`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/19（5.3.3.1）**`
+
+## 5.3.4.1（versionCode 5034001）：仅同步服务端 5.3.4，无客户端代码改动
+
+- 版本：服务端 `5.3.4` → 客户端 `5.3.4.1` / `5034001`（与阅读Pro 共用），上游 tag `v5.3.4`（`b22a8b9`，main 同提交，2026-12-19）
+- 服务端改动（设备密钥死锁修复，与客户端无关）：`remote.js` 在设备记录丢失/重建时优先沿用客户端本次携带的合法 `X-Device-Secret`（16–96 位 `A-Za-z0-9_-`），仅缺失或格式不符才签发新密钥并在 `pending` 响应回 `deviceSecret`；`bus-http.js` 只把该密钥传入 `hello()`，`pending` / `result` 响应字段与状态码零变化
+- 契约：`/api/m/*` 未变；`docs/APP同步接口.md`、`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 上游本轮未改
+- A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
+- 客户端：无代码改动（沿用 5.3.0.2 的 `downloadClientApk()` 内置下载器与 `?token=` 兜底）
+- 自检（构建后核对）：badging `5.3.4.1`（`5034001`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/19（5.3.4.1）**`
