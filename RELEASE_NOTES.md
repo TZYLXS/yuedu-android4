@@ -1,17 +1,17 @@
-# 阅读（API19 版）5.3.2.1
+# 阅读（API19 版）5.3.3.1
 
-> 仅同步服务端版本：跟进 FnReader `v5.3.2`（`c7322c9`），客户端代码零改动。
+> 仅同步服务端版本：跟进 FnReader `v5.3.3`（`760814e`），客户端代码零改动。
 
 ## 本版说明
 
-- **本版仅同步服务端版本，无客户端代码改动**：上游 `legado-web/manifest` 由 `5.3.0` 升到 `5.3.2`，`/api/m/*` 契约、软总线任务类型、鉴权与错误码全部未变
-- 服务端 5.3.1：`/api/config` 的 `downloadDir` / `ebookDir` 允许自定义到 fnOS 的 `/vol1`–`/vol4` 下 `1000` 目录、`/vol1/@appshare` 与 `/home`；安装向导升级检测到已有自定义 `downloadDir` 就沿用
-- 服务端 5.3.2：送审包改为源码级剥离 `SPECIAL` 块并做语法校验（`tools/strip-special.js`、`tools/assert-review.js`）；`cmd/install_callback` 追加 `runtime/node/lib` 兼容路径；Web 版本戳同步 `5.3.2`
-- 客户端：行为与 5.3.0.2 完全一致，A4 侧 `clientArch()` 仍固定 `a4`
-- 上游另把 `v5.3.0` / `v5.3.1` 两个 tag 重指到修复提交 `504cf23`，`v5.3.2` = `c7322c9`
+- **本版仅同步服务端版本，无客户端代码改动**：上游 `legado-web/manifest` 由 `5.3.2` 升到 `5.3.3`，`/api/m/*` 契约、软总线任务类型、鉴权与错误码全部未变
+- 服务端 5.3.3（安全修复）：默认只监听 IPv4（`tcp.listen(PORT, '0.0.0.0')`）；新增 `ipv6Listen` 配置（默认 `false`，Web 端开关，开启后写入 `store.config` 并需重启应用生效，开关附公网暴露风险提示）；送审包继续走源码级构建与语法校验
+- 字段取值变化（结构未变）：`ipv6Lans` 在未开启 IPv6 监听时返回空数组 `[]`，开启后恢复 `http://[ip]:<port>` 列表；`lanIp` / `lanIps` / `directBase` 未变
+- 客户端：行为与 5.3.2.1 完全一致，A4 侧 `clientArch()` 仍固定 `a4`；服务端关闭 IPv6 监听后，「查看软总线 / 局域网地址」不再出现 IPv6 条目
+- 上游本轮仅 1 个提交，变更文件：`docs/更新日志.md`、`docs/更新日志.txt`、`legado-web/app/server/src/server.js`、`legado-web/app/server/src/store.js`、`legado-web/app/web/app.js`、`legado-web/app/web/index.html`、`legado-web/manifest`、`tools/release.py`
 
 ## 版本与产物
 
-- versionName `5.3.2.1` / versionCode `5032001`（与阅读Pro 共用，对齐服务端 `5.3.2`）
-- `yuedu_app_5.3.2.1.apk`（armeabi-v7a 单包）
+- versionName `5.3.3.1` / versionCode `5033001`（与阅读Pro 共用，对齐服务端 `5.3.3`）
+- `yuedu_app_5.3.3.1.apk`（armeabi-v7a 单包）
 - 包名 `io.legado.api19`，minSdk 19 / targetSdk 30，v1 + v2 双签，MultiDex，无 debuggable
