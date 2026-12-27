@@ -625,3 +625,13 @@ A4 端与 Pro 同构落地，A4 自有差异（`openWebShelf` 拼 `/app/legado-w
 - A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
 - 客户端：无代码改动（沿用 5.3.0.2 的 `downloadClientApk()` 内置下载器与 `?token=` 兜底）
 - 自检（构建后核对）：badging `5.3.4.1`（`5034001`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/19（5.3.4.1）**`
+
+## 5.3.5.1（versionCode 5030501）：仅同步服务端 5.3.5，无客户端代码改动
+
+- 版本：服务端 `5.3.5` → 客户端 `5.3.5.1` / `5030501`（与阅读Pro 共用），上游 tag `v5.3.5`（`6c6a24b`，main 同提交，2026-12-20）；`legado-web/manifest` 同时新增 `os_min_version=1.1.3100`
+- 服务端改动（Web 端与内部实现，与客户端无关）：搜索页支持返回上一层并调整布局；「手机解析」更名为「外置解析」并区分结果「来自手机 / 来自引擎」；详情页起点样式调整；内置引擎增加章节数校验，避免 TOC 解析卡住
+- 服务端附加字段（向后兼容）：`remote.js` 的 `complete()` 成功与失败分支都追加 `by: deviceId || ''`；`server.js` 新增 `viaSourceOf(deviceId, fallback='phone')`（设备列表 + `busweights.deviceKind`：`android → phone`，其它 `→ engine`），搜索 SSE 的 `result` 与 `books` 条目增发 `viaSource`；客户端不消费该字段，缺省行为不变
+- 契约：`/api/m/*` 未变；`docs/APP同步接口.md`、`docs/软总线路由与权重.md`、`docs/AI构建指南.md` 上游本轮未改
+- A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
+- 客户端：无代码改动（沿用 5.3.0.2 的 `downloadClientApk()` 内置下载器与 `?token=` 兜底）
+- 自检（构建后核对）：badging `5.3.5.1`（`5030501`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/28（5.3.5.1）**`
