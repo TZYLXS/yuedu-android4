@@ -635,3 +635,12 @@ A4 端与 Pro 同构落地，A4 自有差异（`openWebShelf` 拼 `/app/legado-w
 - A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 拼 `/app/legado-web`、`rawServer` 判 `/app/`、`negativeButton` 用 `cancel` 文案、`serverBase` 的 path 分支
 - 客户端：无代码改动（沿用 5.3.0.2 的 `downloadClientApk()` 内置下载器与 `?token=` 兜底）
 - 自检（构建后核对）：badging `5.3.5.1`（`5030501`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/28（5.3.5.1）**`
+
+## 5.3.5.2（versionCode 5030502）：新增视频/短剧源（bookSourceType=4）播放
+
+- 与阅读Pro 同构：`BookSourceType.video=4`、`BookType.video=1024`，`Book.isVideo`/`upType()`/`getBookType()` 三处映射；新增 `VideoPlayActivity` 与 `activity_video_play.xml`，书架/详情/继续阅读/切源四入口接线，Manifest 注册。
+- 播放：新增 `media3-ui`、`media3-exoplayer-hls`、`media3-exoplayer-rtsp`、`media3-datasource-rtmp`（1.1.1）；`ExoPlayerHelper` 按 scheme 分流 RTMP 与缓存 OkHttp 数据源，`🚧` 分隔的自定义头对 HLS 分片生效；支持上下集、进度落库、`#print` 调试章跳过。
+- A4 自有差异保持：`clientArch()` 固定 `a4`、`openWebShelf` 的 `/app/legado-web` 前缀、`rawServer` 判 `/app/`、`serverBase` path 分支、`negativeButton` 文案。
+- 运行时限制：media3 要求 API 21+，Android 4.4（API 19/20）视频入口不保证可用；minSdk 19 编译通过依赖既有 manifest `overrideLibrary` 处理，文本/图片/音频等原有功能不受影响。
+- 契约：未改 `/api/m/*` 与 FnReader 同步，服务端仍对应 `5.3.5`。
+- 自检（构建后核对）：badging `5.3.5.2`（`5030502`）、sdkVersion 19 / target 30、apksigner 通过、无 debuggable、包内 `assets/updateLog.md` 首条 `**2026/12/29（5.3.5.2）**`。

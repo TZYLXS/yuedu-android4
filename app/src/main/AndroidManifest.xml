@@ -20,7 +20,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
     <!-- 三方库清单里写的是 minSdk 21，但实际用到的接口在 19 上可用（扫码等非核心功能） -->
-    <uses-sdk tools:overrideLibrary="com.king.zxing,com.king.camera.scan,com.king.view.viewfinderview,androidx.media3.datasource.okhttp,me.zhanghai.android.libarchive" />
+    <uses-sdk tools:overrideLibrary="com.king.zxing,com.king.camera.scan,com.king.view.viewfinderview,androidx.media3.datasource.okhttp,androidx.media3.ui,androidx.media3.exoplayer.hls,androidx.media3.exoplayer.rtsp,androidx.media3.datasource.rtmp,me.zhanghai.android.libarchive" />
 
     <permission
         android:name="${applicationId}.permission.READER"
@@ -153,6 +153,11 @@
         <!-- 音频播放界面 -->
         <activity
             android:name="io.legado.app.ui.book.audio.AudioPlayActivity"
+            android:launchMode="singleTask" />
+        <!-- 视频/短剧播放 -->
+        <activity
+            android:name="io.legado.app.ui.book.video.VideoPlayActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
             android:launchMode="singleTask" />
         <!-- 授权界面 -->
         <activity
